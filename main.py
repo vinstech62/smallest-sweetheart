@@ -2,10 +2,10 @@ import json,os,re
 W=re.compile(r'[^\W_]+').findall
 N=lambda s:[w for w in W(s)if w!='I'and w[0].isupper()]
 M={'happy':'yay','sad':'sorry','tired':'rest','anxious':'breathe','angry':'vent','excited':'thrilling','lonely':'company','bored':'game'}
-I=os.getenv('MAKEFUN_INPUT_DIR')or'/input'
-O=os.getenv('MAKEFUN_OUTPUT_DIR')or'/output'
-for f in os.listdir(I):
- if f[-3:]=='.in':
+I=os.environ.get('MAKEFUN_INPUT_DIR','/input')
+O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+for f in sorted(os.listdir(I)):
+ if f.endswith('.in'):
   c=json.load(open(I+'/'+f))
   m={w.lower()for w in W(c['message'])if len(w)>2}
   r=[]
